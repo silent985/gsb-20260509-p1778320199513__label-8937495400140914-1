@@ -1,0 +1,91 @@
+#!/usr/bin/env sh
+cd frontend
+
+echo "=============================================="
+echo "  🚀  提交前代码质量检查"
+echo "=============================================="
+echo ""
+
+TOTAL_CHECKS=3
+PASSED_CHECKS=0
+
+echo "📋 检查项目清单："
+echo "   [1/3] TypeScript 类型检查"
+echo "   [2/3] ESLint 代码规范检查"
+echo "   [3/3] Prettier 代码格式检查"
+echo ""
+
+echo "----------------------------------------------"
+echo "[1/3] 运行 TypeScript 类型检查..."
+echo "      命令: npm run type-check"
+echo "      说明: 验证 TypeScript 类型定义是否正确"
+echo "----------------------------------------------"
+npm run type-check
+TYPE_CHECK_EXIT_CODE=$?
+
+if [ $TYPE_CHECK_EXIT_CODE -eq 0 ]; then
+  echo "✅ [1/3] TypeScript 类型检查通过"
+  PASSED_CHECKS=$((PASSED_CHECKS + 1))
+else
+  echo "❌ [1/3] TypeScript 类型检查失败"
+  echo "   请修复上述类型错误后再提交"
+  echo ""
+  echo "=============================================="
+  echo "  检查结果: $PASSED_CHECKS/$TOTAL_CHECKS 通过"
+  echo "  状态: ❌ 提交已阻止"
+  echo "=============================================="
+  exit $TYPE_CHECK_EXIT_CODE
+fi
+
+echo ""
+echo "----------------------------------------------"
+echo "[2/3] 运行 ESLint 代码规范检查..."
+echo "      命令: npm run lint"
+echo "      说明: 验证代码是否符合 ESLint 规范"
+echo "----------------------------------------------"
+npm run lint
+LINT_EXIT_CODE=$?
+
+if [ $LINT_EXIT_CODE -eq 0 ]; then
+  echo "✅ [2/3] ESLint 代码规范检查通过"
+  PASSED_CHECKS=$((PASSED_CHECKS + 1))
+else
+  echo "❌ [2/3] ESLint 代码规范检查失败"
+  echo "   请修复上述代码规范问题后再提交"
+  echo ""
+  echo "=============================================="
+  echo "  检查结果: $PASSED_CHECKS/$TOTAL_CHECKS 通过"
+  echo "  状态: ❌ 提交已阻止"
+  echo "=============================================="
+  exit $LINT_EXIT_CODE
+fi
+
+echo ""
+echo "----------------------------------------------"
+echo "[3/3] 运行 Prettier 代码格式检查..."
+echo "      命令: npm run format:check"
+echo "      说明: 验证代码格式是否符合 Prettier 规范"
+echo "----------------------------------------------"
+npm run format:check
+FORMAT_CHECK_EXIT_CODE=$?
+
+if [ $FORMAT_CHECK_EXIT_CODE -eq 0 ]; then
+  echo "✅ [3/3] Prettier 代码格式检查通过"
+  PASSED_CHECKS=$((PASSED_CHECKS + 1))
+else
+  echo "❌ [3/3] Prettier 代码格式检查失败"
+  echo "   请运行 'npm run format' 自动修复格式问题后再提交"
+  echo ""
+  echo "=============================================="
+  echo "  检查结果: $PASSED_CHECKS/$TOTAL_CHECKS 通过"
+  echo "  状态: ❌ 提交已阻止"
+  echo "=============================================="
+  exit $FORMAT_CHECK_EXIT_CODE
+fi
+
+echo ""
+echo "=============================================="
+echo "  检查结果: $PASSED_CHECKS/$TOTAL_CHECKS 全部通过"
+echo "  状态: ✅ 可以提交"
+echo "=============================================="
+exit 0

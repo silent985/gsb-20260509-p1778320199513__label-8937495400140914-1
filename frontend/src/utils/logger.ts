@@ -6,21 +6,21 @@ class Logger {
     return `[${timestamp}] [${level}] ${message}`;
   }
 
-  debug(message: string, ...args: any[]): void {
+  debug(message: string, ...args: unknown[]): void {
     if (import.meta.env.DEV) {
       console.log(this.formatMessage(LogLevel.DEBUG, message), ...args);
     }
   }
 
-  info(message: string, ...args: any[]): void {
+  info(message: string, ...args: unknown[]): void {
     console.log(this.formatMessage(LogLevel.INFO, message), ...args);
   }
 
-  warn(message: string, ...args: any[]): void {
+  warn(message: string, ...args: unknown[]): void {
     console.warn(this.formatMessage(LogLevel.WARN, message), ...args);
   }
 
-  error(message: string, error?: Error | any, ...args: any[]): void {
+  error(message: string, error?: Error | unknown, ...args: unknown[]): void {
     console.error(this.formatMessage(LogLevel.ERROR, message), error, ...args);
   }
 }
