@@ -17,7 +17,7 @@ RUN npm install --legacy-peer-deps
 # 复制源代码（放在依赖安装之后，利用 Docker 缓存）
 COPY . .
 
-# 构建生产版本
+# 先类型检查再打包（类型检查失败则终止，不生成构建产物）
 RUN npm run build
 
 # 生产阶段
