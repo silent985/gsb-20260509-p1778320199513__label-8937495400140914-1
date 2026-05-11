@@ -67,7 +67,10 @@ npm install
 # 启动开发服务器
 npm run dev
 
-# 构建生产版本
+# 类型检查（独立运行，快速定位类型错误）
+npm run typecheck
+
+# 构建生产版本（自动先执行类型检查，通过后再打包；类型检查失败则不生成构建产物）
 npm run build
 
 # 预览生产构建
