@@ -17,8 +17,11 @@ RUN npm install --legacy-peer-deps
 # 复制源代码（放在依赖安装之后，利用 Docker 缓存）
 COPY . .
 
-# 构建生产版本
-RUN npm run build
+# 第一步：类型检查（独立步骤，失败则终止构建）
+RUN npm run type-check
+
+# 第二步：构建生产版本（类型检查通过后才执行）
+RUN npm run build-only
 
 # 生产阶段
 FROM nginx:alpine
