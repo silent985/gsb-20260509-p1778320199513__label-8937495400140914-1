@@ -6,7 +6,7 @@ import { AppError } from '@/types';
  */
 export function handleError(error: unknown, context?: string): AppError {
   const contextMsg = context ? `[${context}]` : '';
-  
+
   if (error instanceof Error) {
     logger.error(`${contextMsg} Error occurred:`, error);
     return {
@@ -45,9 +45,9 @@ export function handleError(error: unknown, context?: string): AppError {
 /**
  * 异步错误处理包装器
  */
-export function asyncErrorHandler<T extends (...args: any[]) => Promise<any>>(
-  fn: T
-): T {
+export function asyncErrorHandler<
+  T extends (...args: unknown[]) => Promise<unknown>,
+>(fn: T): T {
   return (async (...args: Parameters<T>) => {
     try {
       return await fn(...args);

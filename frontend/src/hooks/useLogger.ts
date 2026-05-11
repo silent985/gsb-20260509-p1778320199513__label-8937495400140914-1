@@ -7,28 +7,28 @@ import { logger } from '@/utils/logger';
  */
 export function useLogger(context?: string) {
   const logDebug = useCallback(
-    (message: string, ...args: any[]) => {
+    (message: string, ...args: unknown[]) => {
       logger.debug(`[${context || 'Component'}] ${message}`, ...args);
     },
     [context]
   );
 
   const logInfo = useCallback(
-    (message: string, ...args: any[]) => {
+    (message: string, ...args: unknown[]) => {
       logger.info(`[${context || 'Component'}] ${message}`, ...args);
     },
     [context]
   );
 
   const logWarn = useCallback(
-    (message: string, ...args: any[]) => {
+    (message: string, ...args: unknown[]) => {
       logger.warn(`[${context || 'Component'}] ${message}`, ...args);
     },
     [context]
   );
 
   const logError = useCallback(
-    (message: string, error?: Error | any, ...args: any[]) => {
+    (message: string, error?: Error | unknown, ...args: unknown[]) => {
       logger.error(`[${context || 'Component'}] ${message}`, error, ...args);
     },
     [context]

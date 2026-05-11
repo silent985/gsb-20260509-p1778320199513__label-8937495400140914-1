@@ -1,6 +1,6 @@
 // 通用类型定义
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   code: number;
   message: string;
   data: T;
@@ -31,5 +31,5 @@ export enum LogLevel {
 export interface AppError {
   code: string;
   message: string;
-  details?: any;
+  details?: unknown;
 }
