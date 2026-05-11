@@ -96,13 +96,17 @@ const App: React.FC = () => {
           <Card>
             <Title level={2}>欢迎使用 Pure Frontend React App</Title>
             <Paragraph>
-              这是一个使用 React + TypeScript + Ant Design + Hooks 构建的纯前端项目。
+              这是一个使用 React + TypeScript + Ant Design + Hooks
+              构建的纯前端项目。
             </Paragraph>
 
             <Space direction="vertical" size="large" style={{ width: '100%' }}>
               <Card title="功能演示" size="small">
                 <Space>
-                  <Button type="primary" onClick={() => handleClick('成功操作')}>
+                  <Button
+                    type="primary"
+                    onClick={() => handleClick('成功操作')}
+                  >
                     成功操作
                   </Button>
                   <Button onClick={() => handleClick('普通操作')}>
